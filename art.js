@@ -319,8 +319,8 @@ function drawGlobe() {
   const milan = rotatePoint(45.472, 9.1898);
   milanPin.hidden = milan.z < 0;
   if (!milanPin.hidden) {
-    milanPin.style.left = `${centerX + milan.x * radius - 16}px`;
-    milanPin.style.top = `${centerY - milan.y * radius - 18}px`;
+    milanPin.style.left = `${centerX + milan.x * radius}px`;
+    milanPin.style.top = `${centerY - milan.y * radius}px`;
   }
   const london = rotatePoint(51.5074, -0.1278);
   londonPin.hidden = london.z < 0;
