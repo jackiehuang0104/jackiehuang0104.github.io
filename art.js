@@ -51,7 +51,8 @@ Object.assign(translations.en, {
   londonPin:'View art seen in London', londonTitle:'London', londonDate:'November 2026',
   houstonPin:'View art seen in Houston', houstonTitle:'Houston', houstonMenil:'The Menil Collection',
   londonNational:'The National Gallery', londonTate:'Tate Britain',
-  navWork:'About', museumCounter:'15 places mapped', florencePin:'View the Florence photo journal',
+  navWork:'About', museumCounter:'16 places mapped', florencePin:'View the Florence photo journal',
+  milanPin:'View art seen in Milan', milanTitle:'Milan', milanDate:'September 2026', houstonDate:'June 2025', milanBrera:'Pinacoteca di Brera',
   florenceTitle:'Florence', florenceDate:'September 2026',
   florenceLink:'I saw way too much art here. Find it in my photo journal ↗'
 });
@@ -61,7 +62,8 @@ Object.assign(translations['zh-TW'], {
   londonPin:'查看在倫敦看過的藝術作品', londonTitle:'倫敦', londonDate:'2026 年 11 月',
   houstonPin:'查看在休士頓看過的藝術作品', houstonTitle:'休士頓', houstonMenil:'梅尼爾收藏館',
   londonNational:'英國國家美術館', londonTate:'泰特不列顛美術館',
-  navWork:'關於我', museumCounter:'已標記 15 個地點', florencePin:'查看佛羅倫斯影像日誌',
+  navWork:'關於我', museumCounter:'已標記 16 個地點', florencePin:'查看佛羅倫斯影像日誌',
+  milanPin:'查看在米蘭看過的藝術作品', milanTitle:'米蘭', milanDate:'2026 年 9 月', houstonDate:'2025 年 6 月', milanBrera:'布雷拉畫廊',
   florenceTitle:'佛羅倫斯', florenceDate:'2026 年 9 月',
   florenceLink:'我在這裡看了多到數不清的藝術。請到我的影像日誌查看 ↗'
 });
@@ -71,7 +73,8 @@ Object.assign(translations.fr, {
   londonPin:'Voir les œuvres découvertes à Londres', londonTitle:'Londres', londonDate:'novembre 2026',
   houstonPin:'Voir les œuvres découvertes à Houston', houstonTitle:'Houston', houstonMenil:'The Menil Collection',
   londonNational:'National Gallery', londonTate:'Tate Britain',
-  navWork:'À propos', museumCounter:'15 lieux sur la carte', florencePin:'Voir le journal photo de Florence',
+  navWork:'À propos', museumCounter:'16 lieux sur la carte', florencePin:'Voir le journal photo de Florence',
+  milanPin:'Voir les œuvres découvertes à Milan', milanTitle:'Milan', milanDate:'septembre 2026', houstonDate:'juin 2025', milanBrera:'Pinacothèque de Brera',
   florenceTitle:'Florence', florenceDate:'septembre 2026',
   florenceLink:'J’y ai vu beaucoup trop d’art. Retrouvez tout dans mon journal photo ↗'
 });
@@ -81,7 +84,8 @@ Object.assign(translations.he, {
   londonPin:'הצגת יצירות שראיתי בלונדון', londonTitle:'לונדון', londonDate:'נובמבר 2026',
   houstonPin:'הצגת יצירות שראיתי ביוסטון', houstonTitle:'יוסטון', houstonMenil:'אוסף מניל',
   londonNational:'הגלריה הלאומית', londonTate:'טייט בריטן',
-  navWork:'אודות', museumCounter:'15 מקומות על המפה', florencePin:'הצגת יומן התמונות מפירנצה',
+  navWork:'אודות', museumCounter:'16 מקומות על המפה', florencePin:'הצגת יומן התמונות מפירנצה',
+  milanPin:'הצגת יצירות שראיתי במילאנו', milanTitle:'מילאנו', milanDate:'ספטמבר 2026', houstonDate:'יוני 2025', milanBrera:'פינקוטקה די בררה',
   florenceTitle:'פירנצה', florenceDate:'ספטמבר 2026',
   florenceLink:'ראיתי כאן הרבה יותר מדי אמנות. הכול ביומן התמונות שלי ↗'
 });
@@ -130,6 +134,7 @@ const dcPin = document.querySelector('#dc-pin');
 const philadelphiaPin = document.querySelector('#philadelphia-pin');
 const florencePin = document.querySelector('#florence-pin');
 const londonPin = document.querySelector('#london-pin');
+const milanPin = document.querySelector('#milan-pin');
 const houstonPin = document.querySelector('#houston-pin');
 let yaw = .7;
 let pitch = .22;
@@ -303,6 +308,12 @@ function drawGlobe() {
     houstonPin.style.left = `${centerX + houston.x * radius}px`;
     houstonPin.style.top = `${centerY - houston.y * radius}px`;
   }
+  const milan = rotatePoint(45.472, 9.1898);
+  milanPin.hidden = milan.z < 0;
+  if (!milanPin.hidden) {
+    milanPin.style.left = `${centerX + milan.x * radius - 16}px`;
+    milanPin.style.top = `${centerY - milan.y * radius - 18}px`;
+  }
   const london = rotatePoint(51.5074, -0.1278);
   londonPin.hidden = london.z < 0;
   if (!londonPin.hidden) {
@@ -375,6 +386,7 @@ dcPin.addEventListener('click', () => revealEntry('#dc-philly-art-entry'));
 philadelphiaPin.addEventListener('click', () => revealEntry('#dc-philly-art-entry'));
 florencePin.addEventListener('click', () => revealEntry('#florence-art-entry'));
 londonPin.addEventListener('click', () => revealEntry('#london-art-entry'));
+milanPin.addEventListener('click', () => revealEntry('#milan-art-entry'));
 houstonPin.addEventListener('click', () => revealEntry('#houston-art-entry'));
 window.addEventListener('resize', drawGlobe);
 document.addEventListener('visibilitychange', () => {
