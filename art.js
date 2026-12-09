@@ -247,8 +247,8 @@ function drawGlobe() {
   const athens = rotatePoint(37.989, 23.732);
   athensPin.hidden = athens.z < 0;
   if (!athensPin.hidden) {
-    athensPin.style.left = `${centerX + athens.x * radius + 11}px`;
-    athensPin.style.top = `${centerY - athens.y * radius - 9}px`;
+    athensPin.style.left = `${centerX + athens.x * radius}px`;
+    athensPin.style.top = `${centerY - athens.y * radius}px`;
   }
   const rome = rotatePoint(41.9028, 12.4964);
   romePin.hidden = rome.z < 0;
