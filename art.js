@@ -46,6 +46,7 @@ const translations = {
 };
 
 Object.assign(translations.en, {
+  londonTateModern:'Tate Modern',
   houstonMfa:'Museum of Fine Arts, Houston',
   londonPin:'View art seen in London', londonTitle:'London', londonDate:'November 2026',
   houstonPin:'View art seen in Houston', houstonTitle:'Houston', houstonMenil:'The Menil Collection',
@@ -55,6 +56,7 @@ Object.assign(translations.en, {
   florenceLink:'I saw way too much art here. Find it in my photo journal ↗'
 });
 Object.assign(translations['zh-TW'], {
+  londonTateModern:'泰特現代美術館',
   houstonMfa:'休士頓美術館',
   londonPin:'查看在倫敦看過的藝術作品', londonTitle:'倫敦', londonDate:'2026 年 11 月',
   houstonPin:'查看在休士頓看過的藝術作品', houstonTitle:'休士頓', houstonMenil:'梅尼爾收藏館',
@@ -64,6 +66,7 @@ Object.assign(translations['zh-TW'], {
   florenceLink:'我在這裡看了多到數不清的藝術。請到我的影像日誌查看 ↗'
 });
 Object.assign(translations.fr, {
+  londonTateModern:'Tate Modern',
   houstonMfa:'Musée des Beaux-Arts de Houston',
   londonPin:'Voir les œuvres découvertes à Londres', londonTitle:'Londres', londonDate:'novembre 2026',
   houstonPin:'Voir les œuvres découvertes à Houston', houstonTitle:'Houston', houstonMenil:'The Menil Collection',
@@ -73,6 +76,7 @@ Object.assign(translations.fr, {
   florenceLink:'J’y ai vu beaucoup trop d’art. Retrouvez tout dans mon journal photo ↗'
 });
 Object.assign(translations.he, {
+  londonTateModern:'טייט מודרן',
   houstonMfa:'המוזיאון לאמנויות יפות ביוסטון',
   londonPin:'הצגת יצירות שראיתי בלונדון', londonTitle:'לונדון', londonDate:'נובמבר 2026',
   houstonPin:'הצגת יצירות שראיתי ביוסטון', houstonTitle:'יוסטון', houstonMenil:'אוסף מניל',
