@@ -53,7 +53,7 @@
     </section>
 
     <section class="museum-section" aria-labelledby="museum-title">
-      <div class="section-line"><h2 id="museum-title" data-i18n="museumTitle">Art I’ve met</h2><span data-i18n="museumCounter">13 places mapped</span></div>
+      <div class="section-line"><h2 id="museum-title" data-i18n="museumTitle">Art I’ve met</h2><span data-i18n="museumCounter">14 places mapped</span></div>
       <div class="globe-layout">
         <div class="globe-wrap">
           <canvas id="museum-globe" width="640" height="640" aria-label="An interactive rotating globe for artworks seen around the world" data-i18n-aria="globeLabel"></canvas>
@@ -69,6 +69,7 @@
           <button class="globe-pin" id="california-pin" type="button" aria-label="View art and architecture seen in California" data-i18n-aria="californiaPin"></button>
           <button class="globe-pin" id="dc-pin" type="button" aria-label="View art and landmarks seen in Washington, DC" data-i18n-aria="dcPin"></button>
           <button class="globe-pin" id="philadelphia-pin" type="button" aria-label="View artworks seen in Philadelphia" data-i18n-aria="philadelphiaPin"></button>
+          <button class="globe-pin" id="london-pin" type="button" aria-label="View art seen in London" data-i18n-aria="londonPin"></button>
           <button class="globe-pin" id="florence-pin" type="button" aria-label="View the Florence photo journal" data-i18n-aria="florencePin"></button>
           <p class="globe-instruction" data-i18n="globeInstruction">Drag to turn the globe.</p>
         </div>
@@ -310,6 +311,31 @@
               </div>
             </details>
           </article>
+          <article class="museum-card travel-card" id="london-art-entry">
+            <div><h3 data-i18n="londonTitle">London</h3><p data-i18n="londonDate">November 2026</p></div>
+            <details class="travel-category">
+              <summary><span data-i18n="londonNational">The National Gallery</span><small>6</small></summary>
+              <div class="travel-grid">
+                <img src="assets/london-national-gallery-1.jpeg" alt="The Burlington House Cartoon — Leonardo da Vinci" loading="lazy">
+                <img src="assets/london-national-gallery-2.jpeg" alt="An Allegory with Venus and Cupid — Bronzino" loading="lazy">
+                <img src="assets/london-national-gallery-3.jpeg" alt="Portrait of a Man with a Red Chaperon — Jan van Eyck" loading="lazy">
+                <img src="assets/london-national-gallery-4.jpeg" alt="The Execution of Lady Jane Grey — Paul Delaroche" loading="lazy">
+                <img src="assets/london-national-gallery-5.jpeg" alt="The Ambassadors — Hans Holbein the Younger" loading="lazy">
+                <img src="assets/london-national-gallery-6.jpeg" alt="The Fighting Temeraire — J. M. W. Turner" loading="lazy">
+              </div>
+            </details>
+            <details class="travel-category">
+              <summary><span data-i18n="londonTate">Tate Britain</span><small>6</small></summary>
+              <div class="travel-grid">
+                <img src="assets/london-tate-britain-1.jpeg" alt="Carnation, Lily, Lily, Rose — John Singer Sargent" loading="lazy">
+                <img src="assets/london-tate-britain-2.jpeg" alt="Paintings on a red gallery wall with a bronze sculpture in front" loading="lazy">
+                <img src="assets/london-tate-britain-3.jpeg" alt="Ophelia — John Everett Millais" loading="lazy">
+                <img src="assets/london-tate-britain-4.jpeg" alt="The Lament for Icarus — Herbert Draper" loading="lazy">
+                <img src="assets/london-tate-britain-5.jpeg" alt="Tate Britain gallery with David Hockney’s A Bigger Splash on the right" loading="lazy">
+                <img src="assets/london-tate-britain-6.jpeg" alt="Pastoral — Frederick Cayley Robinson" loading="lazy">
+              </div>
+            </details>
+          </article>
           <article class="museum-card travel-card" id="florence-art-entry">
             <div>
               <h3 data-i18n="florenceTitle">Florence</h3>
@@ -351,6 +377,6 @@
 
   <footer><span>© <span id="year"></span> Jackie Huang</span><a href="#top"><span data-i18n="backToTop">Back to top</span> ↑</a></footer>
   <script src="assets/topojson-client.min.js"></script>
-  <script src="art.js?v=20261103-1"></script>
+  <script src="art.js?v=20261209-1"></script>
 </body>
 </html>
