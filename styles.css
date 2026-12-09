@@ -100,6 +100,10 @@ details[open] summary::before { transform:rotate(90deg); }
 .museum-section .section-line span { color:var(--muted); font-size:12px; }
 .globe-layout { display:grid; grid-template-columns:minmax(320px, 1.15fr) minmax(240px, .85fr); gap:70px; align-items:start; }
 .globe-wrap { position:sticky; top:82px; min-width:0; align-self:start; }
+.globe-viewport { position:relative; overflow:hidden; }
+.globe-controls { display:flex; justify-content:center; gap:8px; margin-top:8px; }
+.globe-controls button { width:44px; height:44px; border:1px solid var(--line); background:transparent; color:var(--text); font:inherit; font-size:21px; cursor:pointer; }
+.globe-controls button:disabled { opacity:.45; cursor:default; }
 #museum-globe { display:block; width:100%; aspect-ratio:1; cursor:grab; touch-action:none; }
 #museum-globe:active { cursor:grabbing; }
 .globe-pin { position:absolute; width:15px; height:15px; padding:0; border:3px solid var(--bg); border-radius:50%; background:var(--secondary); box-shadow:0 0 0 1px var(--text); transform:translate(-50%,-50%); cursor:pointer; z-index:2; }

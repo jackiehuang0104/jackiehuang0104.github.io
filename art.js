@@ -46,6 +46,7 @@ const translations = {
 };
 
 Object.assign(translations.en, {
+  globeZoomIn:'Zoom in', globeZoomOut:'Zoom out',
   londonTateModern:'Tate Modern',
   houstonMfa:'Museum of Fine Arts, Houston',
   londonPin:'View art seen in London', londonTitle:'London', londonDate:'November 2026',
@@ -57,6 +58,7 @@ Object.assign(translations.en, {
   florenceLink:'I saw way too much art here. Find it in my photo journal ↗'
 });
 Object.assign(translations['zh-TW'], {
+  globeZoomIn:'放大', globeZoomOut:'縮小',
   londonTateModern:'泰特現代美術館',
   houstonMfa:'休士頓美術館',
   londonPin:'查看在倫敦看過的藝術作品', londonTitle:'倫敦', londonDate:'2026 年 11 月',
@@ -68,6 +70,7 @@ Object.assign(translations['zh-TW'], {
   florenceLink:'我在這裡看了多到數不清的藝術。請到我的影像日誌查看 ↗'
 });
 Object.assign(translations.fr, {
+  globeZoomIn:'Zoom avant', globeZoomOut:'Zoom arrière',
   londonTateModern:'Tate Modern',
   houstonMfa:'Musée des Beaux-Arts de Houston',
   londonPin:'Voir les œuvres découvertes à Londres', londonTitle:'Londres', londonDate:'novembre 2026',
@@ -79,6 +82,7 @@ Object.assign(translations.fr, {
   florenceLink:'J’y ai vu beaucoup trop d’art. Retrouvez tout dans mon journal photo ↗'
 });
 Object.assign(translations.he, {
+  globeZoomIn:'הגדלה', globeZoomOut:'הקטנה',
   londonTateModern:'טייט מודרן',
   houstonMfa:'המוזיאון לאמנויות יפות ביוסטון',
   londonPin:'הצגת יצירות שראיתי בלונדון', londonTitle:'לונדון', londonDate:'נובמבר 2026',
@@ -138,6 +142,10 @@ const milanPin = document.querySelector('#milan-pin');
 const houstonPin = document.querySelector('#houston-pin');
 let yaw = .7;
 let pitch = .22;
+const zoomLevels = [1, 1.35, 1.8, 2.4, 3.2];
+let zoomIndex = 0;
+const zoomOut = document.querySelector('#globe-zoom-out');
+const zoomIn = document.querySelector('#globe-zoom-in');
 let dragging = false;
 let previous = null;
 let animationFrame;
@@ -189,7 +197,7 @@ function drawGlobe() {
   const accent = style.getPropertyValue('--accent').trim();
   const centerX = width / 2;
   const centerY = height / 2;
-  const radius = Math.min(width, height) * .42;
+  const radius = Math.min(width, height) * .42 * zoomLevels[zoomIndex];
 
   const glow = context.createRadialGradient(centerX - radius * .35, centerY - radius * .4, radius * .06, centerX, centerY, radius);
   glow.addColorStop(0, `${accent}55`);
@@ -333,7 +341,7 @@ function animate() {
     animationFrame = null;
     return;
   }
-  if (!dragging && !reducedMotion) yaw += .00012;
+  if (!dragging && !reducedMotion && zoomIndex === 0) yaw += .00012;
   drawGlobe();
   animationFrame = requestAnimationFrame(animate);
 }
@@ -351,6 +359,16 @@ new IntersectionObserver(entries => {
   }
 }, { rootMargin:'120px' }).observe(canvas);
 
+function changeZoom(step) {
+  zoomIndex = Math.max(0, Math.min(zoomLevels.length - 1, zoomIndex + step));
+  zoomOut.disabled = zoomIndex === 0;
+  zoomIn.disabled = zoomIndex === zoomLevels.length - 1;
+  drawGlobe();
+}
+
+zoomOut.addEventListener('click', () => changeZoom(-1));
+zoomIn.addEventListener('click', () => changeZoom(1));
+
 canvas.addEventListener('pointerdown', event => {
   dragging = true;
   previous = { x:event.clientX, y:event.clientY };
@@ -358,8 +376,9 @@ canvas.addEventListener('pointerdown', event => {
 });
 canvas.addEventListener('pointermove', event => {
   if (!dragging) return;
-  yaw += (event.clientX - previous.x) * .008;
-  pitch = Math.max(-1.1, Math.min(1.1, pitch + (event.clientY - previous.y) * .006));
+  const zoom = zoomLevels[zoomIndex];
+  yaw += (event.clientX - previous.x) * .008 / zoom;
+  pitch = Math.max(-1.1, Math.min(1.1, pitch + (event.clientY - previous.y) * .006 / zoom));
   previous = { x:event.clientX, y:event.clientY };
 });
 canvas.addEventListener('pointerup', () => { dragging = false; previous = null; });
